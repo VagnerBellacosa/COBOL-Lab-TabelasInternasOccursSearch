@@ -1,0 +1,90 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. GERADADO.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ARQ-MIL ASSIGN TO MILOUT
+               ORGANIZATION IS SEQUENTIAL
+               FILE STATUS IS FS-MIL.
+           SELECT ARQ-CLI ASSIGN TO CLIOUT
+               ORGANIZATION IS SEQUENTIAL
+               FILE STATUS IS FS-CLI.
+           SELECT ARQ-KEY ASSIGN TO KEYOUT
+               ORGANIZATION IS SEQUENTIAL
+               FILE STATUS IS FS-KEY.
+       DATA DIVISION.
+       FILE SECTION.
+       FD ARQ-MIL
+          RECORDING MODE IS F
+          RECORD CONTAINS 40 CHARACTERS.
+       01 REG-MIL.
+          05 MIL-COD PIC 9(6).
+          05 MIL-NOME PIC X(20).
+          05 FILLER PIC X(14).
+       FD ARQ-CLI
+          RECORDING MODE IS F
+          RECORD CONTAINS 40 CHARACTERS.
+       01 REG-CLI.
+          05 CLI-COD PIC 9(6).
+          05 CLI-NOME PIC X(20).
+          05 FILLER PIC X(14).
+       FD ARQ-KEY
+          RECORDING MODE IS F
+          RECORD CONTAINS 6 CHARACTERS.
+       01 REG-KEY.
+          05 KEY-COD PIC 9(6).
+       WORKING-STORAGE SECTION.
+       01 FS-MIL PIC XX.
+       01 FS-CLI PIC XX.
+       01 FS-KEY PIC XX.
+       01 WS-I PIC 9(6) COMP.
+       01 WS-J PIC 9(4) COMP.
+       PROCEDURE DIVISION.
+           OPEN OUTPUT ARQ-MIL
+           IF FS-MIL NOT = '00' PERFORM 9000-ERRO END-IF
+           PERFORM VARYING WS-I FROM 1000 BY -1 UNTIL WS-I = 0
+               MOVE SPACES TO REG-MIL
+               MOVE WS-I TO MIL-COD
+               MOVE 'PRODUTO' TO MIL-NOME
+               WRITE REG-MIL
+               IF FS-MIL NOT = '00' PERFORM 9000-ERRO END-IF
+           END-PERFORM
+           CLOSE ARQ-MIL
+           IF FS-MIL NOT = '00' PERFORM 9000-ERRO END-IF
+           OPEN OUTPUT ARQ-CLI
+           IF FS-CLI NOT = '00' PERFORM 9000-ERRO END-IF
+           PERFORM VARYING WS-I FROM 100000 BY -1 UNTIL WS-I = 0
+               MOVE SPACES TO REG-CLI
+               MOVE WS-I TO CLI-COD
+               MOVE 'CLIENTE' TO CLI-NOME
+               WRITE REG-CLI
+               IF FS-CLI NOT = '00' PERFORM 9000-ERRO END-IF
+           END-PERFORM
+           CLOSE ARQ-CLI
+           IF FS-CLI NOT = '00' PERFORM 9000-ERRO END-IF
+           OPEN OUTPUT ARQ-KEY
+           IF FS-KEY NOT = '00' PERFORM 9000-ERRO END-IF
+           PERFORM 250 TIMES
+               MOVE 1 TO KEY-COD
+               PERFORM 2000-KEY
+               MOVE 50000 TO KEY-COD
+               PERFORM 2000-KEY
+               MOVE 100000 TO KEY-COD
+               PERFORM 2000-KEY
+               MOVE 100001 TO KEY-COD
+               PERFORM 2000-KEY
+           END-PERFORM
+           CLOSE ARQ-KEY
+           IF FS-KEY NOT = '00' PERFORM 9000-ERRO END-IF
+           DISPLAY 'GERADOS: 1000 PRODUTOS, 100000 CLIENTES'
+           DISPLAY '1000 CHAVES'
+           MOVE 0 TO RETURN-CODE
+           GOBACK.
+       2000-KEY.
+           WRITE REG-KEY
+           IF FS-KEY NOT = '00' PERFORM 9000-ERRO END-IF.
+       9000-ERRO.
+           DISPLAY 'ERRO FILE STATUS: ' FS-MIL '/' FS-CLI '/'
+               FS-KEY
+           MOVE 12 TO RETURN-CODE
+           GOBACK.

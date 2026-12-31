@@ -1,0 +1,32 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DESAF10.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-TABELA.
+          05 TB-NOME PIC X(10) OCCURS 10 TIMES
+             INDEXED BY IDX-NOME.
+       01 WS-I PIC 9(4) COMP.
+
+       01 WS-PTR USAGE POINTER VALUE NULL.
+       LINKAGE SECTION.
+       01 LK-NOME PIC X(10).
+       PROCEDURE DIVISION.
+           MOVE 'COBOL' TO TB-NOME(1)
+           MOVE 'JCL' TO TB-NOME(2)
+           MOVE 'CICS' TO TB-NOME(3)
+           MOVE 'DB2' TO TB-NOME(4)
+           MOVE 'RACF' TO TB-NOME(5)
+           MOVE 'IMS' TO TB-NOME(6)
+           MOVE 'VSAM' TO TB-NOME(7)
+           MOVE 'REXX' TO TB-NOME(8)
+           MOVE 'MQ' TO TB-NOME(9)
+           MOVE 'ZOWE' TO TB-NOME(10)
+           SET WS-PTR TO ADDRESS OF TB-NOME(3)
+           SET ADDRESS OF LK-NOME TO WS-PTR
+           DISPLAY 'ANTES: ' LK-NOME
+           MOVE 'IMS' TO LK-NOME
+           DISPLAY 'DEPOIS: ' TB-NOME(3)
+           SET ADDRESS OF LK-NOME TO NULL
+           SET WS-PTR TO NULL
+           MOVE 0 TO RETURN-CODE
+           GOBACK.

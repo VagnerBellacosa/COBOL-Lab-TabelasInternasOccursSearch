@@ -1,0 +1,4 @@
+*.cbl text eol=lf
+*.jcl text eol=lf
+*.md text eol=lf
+*.py text eol=lf
